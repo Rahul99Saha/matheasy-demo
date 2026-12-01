@@ -1,0 +1,18 @@
+# Render Blueprint for MathEasy's hosted demo: Render → New → Blueprint → this repo.
+# Render asks for the three secrets when the Blueprint is applied; they are never stored in the repo.
+services:
+  - type: web
+    name: matheasy
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_TEACHER_PASSWORD
+        sync: false
+      - key: DEMO_STUDENT_PASSWORD
+        sync: false
